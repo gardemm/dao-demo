@@ -46,7 +46,7 @@ nav .logo{font:400 24px/1 "Dela Gothic One",sans-serif;margin-right:auto}
 <g stroke="#ffc65c" stroke-width="3" opacity=".7"><path d="M486 150h28M480 180h40M470 208h60M412 180h20M568 180h20"/></g>
 <path fill="#5b1250" d="M0 232h1200v98H0z"/>
 <g fill="#ffb25c" opacity=".75"><rect x="600" y="244" width="90" height="5" rx="2"/><rect x="616" y="262" width="60" height="5" rx="2"/><rect x="590" y="282" width="110" height="5" rx="2"/><rect x="570" y="300" width="120" height="4" rx="2"/><rect x="980" y="262" width="110" height="4" rx="2"/></g></svg>
-<nav aria-label="Главное меню"><a class="logo" href="#top">Дао <span class="th">ดาว</span></a><a href="#shop">Игрушки</a><a href="#locals">Новый год по-тайски</a><button id="open">Корзина <span id="cnt">0</span></button></nav>
+<nav aria-label="Главное меню"><a class="logo" href="#top">Дао <span class="th">ดาว</span></a><a href="#shop">Игрушки</a><a href="#locals">Новый год по-тайски</a><button class="ghost" id="book-open">Записаться на встречу</button><button id="open">Корзина <span id="cnt">0</span></button></nav>
 <div class="stage" id="top">
 <div class="say"><h1>Ёлочные игрушки из страны без снега</h1>
 <p>«Дао» по-тайски значит «звезда». Нажмите на игрушку, чтобы повесить её на ёлку. Нажмите на ветке, чтобы снять.</p>
@@ -108,11 +108,13 @@ footer{background:var(--plum);color:#fff;display:grid;gap:14px}footer a{color:#f
 dialog{border:0;border-radius:24px;padding:24px;width:min(480px,calc(100vw - 32px));max-height:85vh;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#23071dcc}
 dialog h2{font-size:28px}.line{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--soft)}
 .line svg{height:52px}.q{display:flex;align-items:center;gap:8px}.q button{width:44px;padding:0;font-size:20px}
+#book{width:min(900px,calc(100vw - 32px));max-height:92vh}#book iframe{display:block;width:100%;height:min(600px,calc(92vh - 120px));border:0;margin-top:12px;border-radius:12px;background:#fff}
 .sum{display:flex;justify-content:space-between;padding:6px 0}.sum.t{font-size:22px;font-weight:700}
 </style>
 <footer class="band"><p><b>Дао <span class="th">ดาว</span></b>. Демонстрационный сайт: заказы не принимаются.</p>
 <p class="note">Откуда факты: <a href="https://thethaiger.com/news/national/thai-traditions-for-ringing-in-the-new-year">The Thaiger о традициях</a>, <a href="https://thethaiger.com/news/national/the-etiquette-of-gift-giving-in-thailand">о подарках</a> и <a href="https://thethaiger.com/news/national/bus-terminals-packed-as-134000-travel-home-for-new-year">о дороге домой</a>, <a href="https://www.pattayamail.com/thailandnews/thailands-christmas-spirit-shines-brightest-in-tha-raes-star-parade-574394">Pattaya Mail о параде звёзд</a>, <a href="https://www.timeout.com/bangkok/things-to-do/bangkok-christmas-markets">Time Out Bangkok</a>, <a href="https://www.khaosodenglish.com/news/business/2025/12/24/consumer-caution-limits-new-year-travel-and-spending-in-thailand/">Khaosod English</a>, <a href="https://thaiworldview.com/feast/eve2.htm">Thai World View</a>.</p></footer>
 <dialog id="cart" aria-labelledby="ct"><div class="row"><h2 id="ct">Корзина</h2><button id="close">Закрыть</button></div><div id="lines"></div></dialog>
+<dialog id="book" aria-labelledby="bt"><div class="row"><h2 id="bt">Запись на встречу</h2><button id="book-close">Закрыть</button></div><iframe title="Google Календарь: запись на встречу" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1j1QEYDjnOyIGO9wyCVWV4KQBuYWYJHsIYA7iEh5ZqN-I-610dIVwhHLOu_zce5Z2KOLSaoTwJ?gv=true"></iframe></dialog>
 
 <script>
 {
@@ -155,6 +157,7 @@ $('clear').onclick=()=>{T.fill(null);drawT()};
 $('buy').onclick=()=>{T.filter(Boolean).forEach(k=>add(k));$('cart').showModal()};
 $('goods').onclick=e=>{const b=e.target.closest('button');if(b){add(b.dataset.k);b.textContent='Добавлено';setTimeout(()=>b.textContent='В корзину',1200)}};
 $('open').onclick=()=>$('cart').showModal();$('close').onclick=()=>$('cart').close();
+$('book-open').onclick=()=>{const f=$('book').querySelector('iframe');if(!f.src)f.src=f.dataset.src;$('book').showModal()};$('book-close').onclick=()=>$('book').close();
 $('lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='pay'){b.textContent='Это демо, заказ не отправлен';return}add(b.dataset.k,+b.dataset.d)};
 const left=Math.ceil((Date.UTC(2026,11,31,17)-Date.now())/864e5),w=new Intl.PluralRules('ru').select(left);
 $('days').textContent=left>0?`До полуночи 31 декабря в Бангкоке: ${left} ${{one:'день',few:'дня'}[w]||'дней'}`:'В Бангкоке уже 2570 год';
